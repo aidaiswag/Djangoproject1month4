@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block content %}
+{% for movie in movies%}
+<div style="width: auto;"> 
+<p>
+    {{ movie.name }}
+</p>
+<p>
+    {{ movie.genre }}
+</p>
+<p>
+    {{ movie.rating }}
+</p>
+<a href="/movies/{{movie.id}}/" class="btn btn-primary">Посмотреть</a>
+</div>
+{% endfor %}
+{% endblock %}
