@@ -1,9 +1,10 @@
 from django.contrib import admin
-from movies.models import Movies, Category
+from movies.models import Movies, Category, Genres
 # Register your models here.
 
 
 admin.site.register(Category)
+admin.site.register(Genres)
 
 @admin.register(Movies)
 class MoviesAdmin(admin.ModelAdmin):
