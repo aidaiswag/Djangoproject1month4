@@ -16,16 +16,28 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from movies.views import movies_list, movie_detail, base, movie_create
+from movies.views import (
+    movies_list, 
+    movie_detail,
+      base, 
+      movie_create
+)
 from django.conf.urls import static
 from django.conf import settings
+from users.views import register, login_user, logout_user
 
+
+users = [
+    path("register/", register),
+    path("login/", login_user),
+    path("logout/", logout_user)
+]
 
 urlpatterns = [
     path("admin/", admin.site.urls),
     path("", base),
     path("movies/", movies_list),
     path("movies/<int:movie_id>/", movie_detail),
-    
-    path("movie_create/", movie_create)
+    path("movie_create/", movie_create),
+    *users
 ]  + static.static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
